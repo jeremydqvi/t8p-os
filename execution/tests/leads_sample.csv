@@ -1,0 +1,7 @@
+id,created_at,name,company,source,stage,est_value,last_touch,next_step,next_step_date,won_at
+1,2026-11-25T10:00:00Z,Ana Lopez,Glow Beauty,inbound,won,24000,2026-11-30,kickoff,2026-12-05,2026-11-30
+2,2026-11-29T10:00:00Z,Ben Cho,Atelier Nine,apollo,replied,10000,2026-11-30,,,
+3,2026-11-10T10:00:00Z,Cara Diaz,Sol Hotels,referral,discovery,30000,2026-11-15,close call,2026-11-20,
+4,2026-11-30T10:00:00Z,Dev Shah,Northside,apollo,contacted,,2026-12-01,follow-up 1,2026-12-04,
+5,2026-12-01T10:00:00Z,Eve Ng,Mono Studio,instagram,new,,,,,
+6,2026-10-01T10:00:00Z,Finn Ray,Lux Group,inbound,delivered,40000,2026-11-20,review ask,2026-12-04,2026-10-08

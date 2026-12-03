@@ -1,0 +1,15 @@
+# Secrets: never upload
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+
+# Scratch files: always safe to delete
+.tmp/
+
+# Mac and editor files
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
