@@ -130,7 +130,50 @@ From now on, Antigravity opens this folder every time.
 
 ---
 
-## Part 5: Connect Google (Gmail, Calendar, Drive)
+## Part 5: Install the power tools (memory, design, safety checks)
+
+This adds Claude's long-term memory (**Token Savior**), checks the design tool (**Impeccable**),
+and adds a safety check that stops passwords from being uploaded to GitHub. About 5 minutes.
+
+1. In Antigravity, open the terminal: press **Ctrl + `**.
+2. Copy, paste, press **Enter**:
+
+   ```
+   bash execution/install_tools.sh
+   ```
+
+3. Wait until it says **Done.** Every line should start with **OK**. A **WARNING** about Node.js is
+   fine for now (see "If it does not work").
+4. In the Claude panel, type `/clear` and press Enter.
+5. If Claude asks to **trust this folder**, to **approve hooks**, or to **approve MCP servers**, click
+   **Yes** / **Trust** / **Approve**. (Hooks are the small automatic checks in `.claude/hooks/`.
+   They warn you when a conversation gets too long.)
+6. Type `/mcp` and press Enter. Look for **token-savior**. It should say **connected**.
+7. Test the memory. Paste in the Claude panel:
+   ```
+   Search memory for T8P RULES
+   ```
+   The first time, Claude finds nothing. That is normal: the memory is empty.
+8. Save your first memory. Paste (change the date to today):
+   ```
+   Save to memory: As of 2026-12-02: T8P RULES. Drafts only, a human presses send. No prices in writing before the discovery call. Wrap up at the end of every session. Back up every Friday. Weekly review every Monday.
+   ```
+9. Test again: `Search memory for T8P RULES`. Claude now finds it.
+
+**What you should see:** in step 3, lines like `OK  token-savior-recall 3.0.0 installed`. In step 9, Claude shows the memory you saved.
+
+**If it does not work:**
+- "Token Savior needs Python 3.11 or newer": go to **python.org/downloads/macos**, download the latest
+  **macOS 64-bit universal2 installer**, open it, click **Continue** until it is done. Close and reopen the terminal. Run step 2 again.
+- WARNING "Node.js is not installed": go to **nodejs.org/en/download**, download the **macOS Installer (.pkg)**
+  for the **LTS** version, open it, click **Continue** until it is done. Only the browser-testing tool (Playwright) needs it.
+- "The claude command was not found": do Part 3 again, then run step 2 again.
+- token-savior is not "connected" in `/mcp`: close Antigravity completely (Cmd + Q), open it again, check `/mcp` again.
+- You can run `bash execution/install_tools.sh` again at any time. It is safe.
+
+---
+
+## Part 6: Connect Google (Gmail, Calendar, Drive)
 
 1. In the browser, go to **claude.ai** and log in with the Claude Max account.
 2. Click your name or icon (bottom left) > **Settings** > **Connectors**.
@@ -148,13 +191,14 @@ Show me the last 5 emails in my inbox. Only list who sent them and the subject. 
 
 ---
 
-## Part 6: Connect Supabase, Apify, Apollo and Fathom
+## Part 7: Connect Supabase, Apify, Apollo and Fathom
 
-The T8P folder already knows these 4 apps (file `.mcp.json`). You only need to log in to each one.
+The T8P folder already knows 6 apps (file `.mcp.json`). You only need to log in to these 4.
+**Context7** (docs) and **playwright** (browser testing) need no login.
 
 1. In the Claude panel, type `/clear` and press Enter.
 2. Claude may ask: "Approve MCP servers from .mcp.json?" Click **Approve** / **Yes** for all.
-3. Type `/mcp` and press Enter. You see a list: supabase, apify, apollo, fathom.
+3. Type `/mcp` and press Enter. You see a list: supabase, apify, apollo, fathom, context7, playwright, token-savior.
 4. Click **supabase** > **Authenticate**. A browser opens. Log in. Click **Allow** / **Authorize**.
 5. Go back to Antigravity. Do the same for **apify**, then **apollo**, then **fathom**.
 
@@ -172,7 +216,7 @@ Check every connection. List my Supabase projects, tell me my Apify plan, tell m
 
 ---
 
-## Part 7: Create the lead tracker
+## Part 8: Create the lead tracker
 
 The tracker is one table with every lead. Claude builds it for you.
 
@@ -189,7 +233,7 @@ The tracker is one table with every lead. Claude builds it for you.
 
 ---
 
-## Part 8: Check everything
+## Part 9: Check everything
 
 Paste in the Claude panel:
 ```
@@ -199,7 +243,7 @@ Run the setup check.
 
 ---
 
-## Part 9: Teach Claude about T8P (with David, about 1 hour)
+## Part 10: Teach Claude about T8P (with David, about 1 hour)
 
 This is the most important step. Do it together with David.
 
@@ -215,7 +259,7 @@ This is the most important step. Do it together with David.
 
 ---
 
-## Part 10: Your first morning inbox
+## Part 11: Your first morning inbox
 
 Paste in the Claude panel:
 ```
@@ -241,13 +285,26 @@ You are done with setup.
 4. Type: `What needs a follow-up or a call today?` Do those, or send them to David.
 5. Type `/clear` before starting anything new.
 
+## At the end of every session
+
+Type: `Wrap up.` Claude saves every open item into the files (the client `STATUS.md`, `DECISIONS.md`,
+memory and `conversations/`) and tells you where. Then type `/clear`.
+
+If Claude says the conversation is getting long (100K or more), finish the task, then wrap up.
+
 ## Every Monday (with David, 20 minutes)
 
 Type: `Run the Monday report.` Read it together. Do the 3 things it suggests.
 
+Then type: `Run the weekly review.` Go through every open item together. Each one becomes
+**Done**, **Doing** (who, this week), **Dated** (a real date) or **Dead** (we drop it).
+
 ## Every Friday
 
 Type: `Save and back up everything to GitHub.`
+
+Claude runs the safe backup (`execution/git_checkpoint.py`). It ends with **backed up**.
+If it says **STOPPED**, Claude explains why (usually a password inside a file) and fixes it with you.
 
 ---
 
@@ -267,6 +324,11 @@ Type: `Save and back up everything to GitHub.`
 | `.env` | A private file with passwords. Never share it. |
 | `/clear` | Starts a new, clean conversation with Claude. |
 | `/mcp` | Shows your app connections. |
+| Token Savior | Claude's long-term memory. "Search memory for ..." / "Save to memory: ..." |
+| Wrap up | End of session: Claude saves open items into files and says where. |
+| STATUS.md | One file in each client or project folder that says where things stand. |
+| Hook | A small automatic check (for example: "this conversation is getting long"). |
+| Checkpoint | The safe backup to GitHub (`execution/git_checkpoint.py`). |
 | Esc | Press it to stop Claude if it is doing the wrong thing. |
 
 ---

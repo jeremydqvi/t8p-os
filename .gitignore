@@ -13,3 +13,10 @@ token.json
 __pycache__/
 *.pyc
 .vscode/
+
+# Private Python folder made by execution/install_tools.sh
+.venv/
+.venv.old-*/
+
+# Browser test output (Playwright)
+.playwright-mcp/

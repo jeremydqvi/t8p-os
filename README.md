@@ -18,12 +18,19 @@ T8P-OS/
   CLAUDE.md            Rules + Business Brain (Claude reads it every time). Copied to AGENTS.md and GEMINI.md
   SETUP_FOR_ISA.md     Complete setup guide, step by step
   PROMPTS.md           Copy-paste prompt library
-  .mcp.json            Connections: Supabase, Apify, Apollo, Fathom (you log in once with /mcp)
+  DECISIONS.md         Open questions for David and Isa (A/B/C + a recommendation)
+  .mcp.json            Connections: Supabase, Apify, Apollo, Fathom, Context7, Playwright
   .env.example         Copy to .env and fill in (never uploaded)
   directives/          Plain-English instructions, one per job
-  execution/           Small Python scripts for the repeatable parts (+ tests)
-  .claude/skills/      Shortcuts: "Run the morning inbox", "Run the Monday report", ...
-  clients/_TEMPLATE/   Copy for each new client or prospect
+  execution/           Small Python scripts for the repeatable parts (+ tests), installers, safe backup
+  .claude/skills/      Shortcuts: "Run the morning inbox", "Wrap up", "Run the weekly review", ...
+  .claude/skills/impeccable/  Design review and polish skill (Apache 2.0)
+  .claude/hooks/       Automatic checks: warns at 100K / 130K / 150K conversation size
+  .claude/settings.json  Turns the hooks on
+  clients/_TEMPLATE/   Copied for each client: STATUS.md, NOTES.md, calls/, deliverables/, files/
+  projects/_TEMPLATE/  Copied for each internal project: STATUS.md, notes/, files/
+  conversations/       One summary per working session (written at "wrap up")
+  logs/                Automatic logs (every backup)
   references/          Intro pack, voice examples, case studies
   reports/             Monday reports
 ```
@@ -54,6 +61,19 @@ Every lead lives in one tracker (Supabase project `t8p-pipeline`, created in set
 3. Cold email only from the outreach mailbox, max 50 per day, after warm-up.
 4. Show the cost before any Apollo or Apify run.
 5. Keys live in `.env`. Your copy of this repo stays **Private**.
+6. Conversations stop at 150K tokens: wrap up, then `/clear`. Nothing open lives only in the chat.
+7. Back up only with `python3 execution/git_checkpoint.py` (checks for secrets first).
+8. Ask before any spend over $10 (Apify: over $2), and before installing any tool or MCP server.
+
+## Power tools (installed with `bash execution/install_tools.sh`)
+| Tool | What it does | Version (pinned) | Source |
+|---|---|---|---|
+| Token Savior | Claude's long-term memory (MCP server, runs from `.venv/`) | `token-savior-recall[mcp]==3.0.0` (+ `mcp==1.27.0`) | pypi.org/project/token-savior-recall, github.com/Mibayy/token-savior |
+| Impeccable | Design review and polish skill | skill 4.3.1 (tag `skill-v4.3.1`), engine 0.1.5 | github.com/pbakaus/impeccable (Apache 2.0, copied into `.claude/skills/impeccable/`) |
+| Context7 | Current docs for any tool | remote server `https://mcp.context7.com/mcp` | github.com/upstash/context7 |
+| Playwright | Real-browser testing (needs Node.js 20+) | `@playwright/mcp@0.0.86` | npmjs.com/package/@playwright/mcp |
+
+Never change a version to "latest". To update a tool: read its changes, change the exact version, test, then back up.
 
 ## What you need (about $150-250/month total)
 Claude Max ($100/mo), Google Workspace, Supabase (free to start), Apify (free plan has $5/mo usage), Apollo (free to start, work email required),

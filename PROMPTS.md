@@ -37,8 +37,28 @@ Copy, paste, fill in the [brackets]. Type these in the Claude panel. You can wri
 | When | Type this |
 |---|---|
 | Monday | `Run the Monday report.` |
+| Monday | `Run the weekly review.` |
 | Friday | `Save and back up everything to GitHub.` |
 | Monthly | `Look at every draft we edited this month. What patterns do you see? Update CLAUDE.md and the directives.` |
+
+## Memory, wrap up and review
+| When | Type this |
+|---|---|
+| End of every session | `Wrap up.` |
+| Save something important | `Save to memory: As of [today's date]: [what to remember].` |
+| Find something | `Search memory for [client / topic].` |
+| New client or prospect | `New client: [company name]. Here is what I know: [paste].` |
+| New internal project | `New project: [name].` |
+| Open questions | `What is open in DECISIONS.md? Give me your recommendation for each.` |
+| Conversation too long | `Wrap up, then tell me when I can /clear.` |
+
+## Design
+| When | Type this |
+|---|---|
+| Review a page or visual | `Run an impeccable critique on [page / file / link]. Tell me the 5 biggest problems in simple words.` |
+| Polish before sending | `Use impeccable to polish [page / file]. Show me before and after.` |
+| Test a web page in a real browser | `Open [link] with Playwright on a phone-size and a desktop screen and tell me what looks broken.` |
+| How does a tool work | `Use Context7 to look up how [tool] does [thing]. Do not guess.` |
 
 ## When you are stuck
 | When | Type this |

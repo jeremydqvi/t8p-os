@@ -17,3 +17,7 @@ Claude reads the directive before doing the job. When something goes wrong, Clau
 | delivery.md | "[Client] got their final files." | delivery |
 | monday_report.md | "Run the Monday report." | monday-report |
 | margin_check.md | "Check the margin on [project]." | (after every job) |
+| new_client.md | "New client: [name]." | new-client |
+| wrap_up.md | "Wrap up." / "Save this conversation." | wrap-up |
+| weekly_review.md | "Run the weekly review." (Mondays) | weekly-review |
+| source_control.md | "Save and back up everything to GitHub." (Fridays) | (uses execution/git_checkpoint.py) |
